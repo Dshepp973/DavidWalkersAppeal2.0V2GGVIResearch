@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>David Walker’s Appeal (1829–1830) — Informed Citizens Lesson | V2G News Dispensary 2.2</title>
+  <meta name="description" content="A civic-learning portal inspired by David Walker’s Appeal and the UN ActNow ‘Just Society’ framework—built to help everyone practice informed citizenship today." />
+  <style>
+    :root{
+      --bg:#070712;
+      --panel:#0e0e22;
+      --panel2:#121238;
+      --text:#f2f2ff;
+      --muted:#c9c9e6;
+      --line:rgba(255,255,255,.12);
+      --gold:#E5C100;
+      --purple:#3A0071;
+      --indigo:#0D0D21;
+      --ok:#2ee59d;
+      --warn:#ffcc66;
+      --bad:#ff5c7a;
+      --shadow: 0 14px 40px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1140px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(58,0,113,.28), transparent 60%),
+        radial-gradient(1000px 700px at 80% 20%, rgba(229,193,0,.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 90%, rgba(46,229,157,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg), #05050e 65%, #04040b);
+      overflow-x:hidden;
+    }
+    a{color:#d7c6ff; text-decoration:none; cursor: pointer;}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max); margin:0 auto; padding:26px 18px 80px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,7,18,.92), rgba(7,7,18,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .topbar .inner{
+      max-width:var(--max); margin:0 auto;
+      padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      letter-spacing:.3px;
+    }
+    .mark{
+      width:40px; height:40px; border-radius:12px;
+      background:
+        radial-gradient(18px 18px at 30% 30%, rgba(229,193,0,.55), transparent 60%),
+        radial-gradient(18px 18px at 70% 70%, rgba(46,229,157,.28), transparent 60%),
+        linear-gradient(135deg, rgba(58,0,113,.9), rgba(13,13,33,.9));
+      box-shadow:0 10px 25px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .brand h1{font-size:14px; margin:0; font-weight:750}
+    .brand p{margin:0; font-size:12px; color:var(--muted)}
+    .actions{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(18,18,56,.55);
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:12px;
+      font-size:13px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      box-shadow: 0 10px 22px rgba(0,0,0,.25);
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(18,18,56,.75); border-color: rgba(229,193,0,.35)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(229,193,0,.22), rgba(58,0,113,.25));
+      border-color: rgba(229,193,0,.40);
+    }
+    .btn.ai-trigger {
+      font-size: 11px;
+      padding: 6px 10px;
+      background: rgba(58, 0, 113, 0.4);
+      border-color: rgba(229, 193, 0, 0.3);
+      color: #ead6ff;
+    }
+    .btn.ai-trigger:hover {
+      background: rgba(58, 0, 113, 0.7);
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(14,14,34,.55);
+      border-radius:999px;
+      padding:7px 11px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .hero{
+      padding:30px 0 16px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr; padding-top:18px}
+    }
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(14,14,34,.72), rgba(8,8,18,.55));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .card .pad{padding:18px}
+    .headline{
+      font-size:36px;
+      margin:0 0 8px;
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.5;
+      max-width: 70ch;
+    }
+    .kpi-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .kpi{
+      flex: 1 1 180px;
+      padding:12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(18,18,56,.40);
+    }
+    .kpi b{display:block; font-size:12px; color:var(--muted); font-weight:650}
+    .kpi span{display:block; font-size:16px; margin-top:4px}
+    .side{
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .quote{
+      border-radius: var(--radius2);
+      padding:16px 16px;
+      background:
+        radial-gradient(700px 250px at 30% 20%, rgba(229,193,0,.14), transparent 60%),
+        linear-gradient(180deg, rgba(18,18,56,.65), rgba(10,10,22,.65));
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .quote .q{
+      font-size:14px; line-height:1.55; color:var(--text); margin:0;
+    }
+    .quote .meta{
+      margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      color:var(--muted); font-size:12px;
+    }
+    .section{margin-top:18px}
+    .grid{
+      display:grid; grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .col-6{grid-column: span 6}
+    .col-4{grid-column: span 4}
+    .col-8{grid-column: span 8}
+    .col-12{grid-column: span 12}
+    @media (max-width: 980px){
+      .col-6,.col-4,.col-8{grid-column: span 12}
+    }
+    .h2{
+      margin:0 0 8px;
+      font-size:18px;
+      letter-spacing:-.2px;
+    }
+    .p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+    .tagrow{margin-top:12px; display:flex; flex-wrap:wrap; gap:8px}
+    .tag{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(18,18,56,.35);
+      color: var(--muted);
+    }
+    .tag strong{color:var(--text)}
+    .list{
+      margin:10px 0 0;
+      padding:0;
+      list-style:none;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .li{
+      display:flex; gap:10px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(18,18,56,.28);
+      padding:10px 10px;
+      border-radius: 16px;
+      position: relative;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      margin-top:4px;
+      background: linear-gradient(180deg, rgba(229,193,0,.9), rgba(58,0,113,.9));
+      flex: 0 0 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.35);
+    }
+    .li b{display:block; font-size:13px; margin-bottom:2px}
+    .li span{display:block; font-size:13px; color:var(--muted); line-height:1.45}
+    .split{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      margin-top:10px;
+    }
+    .progress{
+      flex: 1 1 220px;
+      height:12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.10);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(46,229,157,.95), rgba(229,193,0,.85), rgba(58,0,113,.85));
+      transition: width .2s ease;
+    }
+    .mini{
+      font-size:12px; color:var(--muted);
+      flex:0 0 auto;
+    }
+    .checklist{
+      display:flex; flex-direction:column; gap:8px; margin-top:12px;
+    }
+    .check{
+      display:flex; flex-direction: column;
+      gap:0px; align-items:flex-start;
+      padding:10px 10px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(18,18,56,.26);
+    }
+    .check-header {
+      display: flex; gap: 10px; align-items: flex-start; width: 100%;
+    }
+    input[type="checkbox"]{
+      width:18px; height:18px; margin-top:2px;
+      accent-color: var(--gold);
+    }
+    .check label{cursor:pointer; flex: 1}
+    .check b{display:block; font-size:13px; margin-bottom:2px}
+    .check span{display:block; font-size:13px; color:var(--muted); line-height:1.45}
+    .check-example-toggle {
+      font-size: 11px; color: var(--gold);
+      margin-top: 4px; display: inline-block;
+      border-bottom: 1px dotted var(--gold);
+      opacity: 0.8;
+    }
+    .check-example-toggle:hover { opacity: 1; }
+    .check-example-content {
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      background: rgba(229, 193, 0, 0.08);
+      border-left: 2px solid var(--gold);
+      font-size: 12px; color: #f0f0f0;
+      border-radius: 4px;
+      width: 100%;
+    }
+
+    /* Interaction Styles */
+    .expandable-content {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      animation: fadeIn 0.3s ease;
+    }
+    .ai-box {
+      background: linear-gradient(135deg, rgba(58,0,113,0.3), rgba(13,13,33,0.3));
+      border: 1px solid rgba(130, 80, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .ai-box h4 { margin: 0 0 4px; font-size: 12px; color: #d7c6ff; display: flex; align-items: center; gap: 6px; }
+    .ai-box p { margin: 0; font-size: 13px; line-height: 1.5; color: #fff; }
+
+    /* Champion Cards */
+    .champ-card {
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .champ-card:hover {
+      background: rgba(255,255,255,0.05);
+    }
+    .champ-header {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .champ-toggle {
+      font-size: 10px; color: var(--muted);
+      transform: rotate(0deg); transition: transform 0.2s;
+    }
+    .champ-card.open .champ-toggle {
+      transform: rotate(180deg);
+    }
+    .champ-details {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .champ-tag {
+      display: inline-block; font-size: 10px;
+      padding: 2px 6px; border-radius: 4px;
+      background: rgba(255,255,255,0.1); margin-bottom: 4px;
+      color: var(--gold);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .notice{
+      border-left: 3px solid rgba(229,193,0,.8);
+      padding:12px 12px;
+      background: rgba(229,193,0,.07);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .footer{
+      margin-top:22px;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+    }
+    .kbd{
+      font-family: var(--mono);
+      font-size: 12px;
+      padding:2px 6px;
+      border:1px solid rgba(255,255,255,.16);
+      border-bottom-color: rgba(255,255,255,.08);
+      background: rgba(18,18,56,.35);
+      border-radius: 8px;
+      color: var(--text);
+    }
+    .mono{font-family:var(--mono)}
+    .divider{height:1px; background:var(--line); margin:12px 0}
+    .small{font-size:12px}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="inner">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>V2G News Dispensary 2.2</h1>
+          <p>Lesson Portal • David Walker’s Appeal • Informed Citizenship</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <span class="pill" id="langPill">Language: EN</span>
+        <button class="btn" id="langBtn" type="button" title="Toggle English / Español">EN / ES</button>
+        <button class="btn primary" id="printBtn" type="button" title="Print as a handout">Print</button>
+        <button class="btn" id="resetBtn" type="button" title="Reset checklist progress">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="card">
+        <div class="pad">
+          <div class="tagrow">
+            <span class="tag"><strong>Lesson</strong> • Civic Courage</span>
+            <span class="tag"><strong>Primary Source</strong> • 1829–1830 Pamphlet</span>
+            <span class="tag"><strong>Now</strong> • Media Literacy • Integrity</span>
+          </div>
+
+          <h2 class="headline" data-i18n="hero_title">David Walker’s Appeal — Truth That Still Echoes</h2>
+          <p class="sub" data-i18n="hero_sub">
+            A learning portal honoring David Walker’s risk and clarity—built to help <b>everyone</b> practice informed citizenship:
+            study the record, recognize contradictions, resist propaganda, and choose justice in daily life.
+          </p>
+
+          <div class="kpi-row">
+            <div class="kpi">
+              <b data-i18n="kpi1_label">Core Idea</b>
+              <span data-i18n="kpi1_value">Values must match reality.</span>
+            </div>
+            <div class="kpi">
+              <b data-i18n="kpi2_label">Primary Skill</b>
+              <span data-i18n="kpi2_value">Inquiry + evidence.</span>
+            </div>
+            <div class="kpi">
+              <b data-i18n="kpi3_label">Modern Use</b>
+              <span data-i18n="kpi3_value">Informed citizens protect society.</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="notice" data-i18n="disclaimer">
+            <b>Transparency note:</b> This site is educational, not legal advice and not a news authority.
+            It encourages primary-source reading and independent verification. UN ActNow is referenced as an inspiration for action-based civic learning.
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="quote card">
+          <p class="q" id="quoteText">
+            “This is a lesson space: read deeply, verify, and turn truth into character.”
+          </p>
+          <div class="meta">
+            <span class="mono" id="quoteMeta">V2G / Dispensary • Lesson Mode</span>
+            <button class="btn" id="nextQuoteBtn" type="button">Next</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="pad">
+            <h3 class="h2" data-i18n="quick_title">Quick Start</h3>
+            <p class="p" data-i18n="quick_sub">
+              Use the checklist to practice “just society” habits—then compare your actions to Walker’s core warnings.
+            </p>
+
+            <ul class="list">
+              <li class="li">
+                <div class="dot"></div>
+                <div>
+                  <b data-i18n="qs1_b">Step 1 — Read a primary excerpt</b>
+                  <span data-i18n="qs1_s">Begin with the pamphlet itself. Don’t rely on summaries alone.</span>
+                </div>
+              </li>
+              <li class="li">
+                <div class="dot"></div>
+                <div>
+                  <b data-i18n="qs2_b">Step 2 — Track your actions</b>
+                  <span data-i18n="qs2_s">Small daily choices create “public character.”</span>
+                </div>
+              </li>
+              <li class="li">
+                <div class="dot"></div>
+                <div>
+                  <b data-i18n="qs3_b">Step 3 — Teach someone else</b>
+                  <span data-i18n="qs3_s">If you can teach it simply, you understand it deeply.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why it matters -->
+    <section class="section grid">
+      <div class="card col-8">
+        <div class="pad">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start">
+            <h3 class="h2" data-i18n="why_title">Why This Matters Now (For Everyone)</h3>
+            <button class="btn ai-trigger" onclick="toggleAI('ai-why')">💡 AI Context</button>
+          </div>
+          
+          <p class="p" data-i18n="why_p1">
+            David Walker’s Appeal is a historic example of civic truth-telling under danger. It challenges a nation to face contradiction,
+            and it trains citizens to think: “What do we claim—and what do we practice?”
+          </p>
+          
+          <!-- AI Context Box -->
+          <div id="ai-why" class="expandable-content ai-box">
+             <h4>🤖 AI Insight: Modern Application</h4>
+             <p id="ai-why-text">In your daily life, this means asking: <i>"Do I forward information because it feels good, or because it's true?"</i> Walker warns that a society built on convenient lies eventually breaks. "Civic Truth-Telling" today might mean politely correcting a false rumor in a family group chat, even when it's awkward.</p>
+          </div>
+
+          <div class="divider"></div>
+          <p class="p" data-i18n="why_p2">
+            In today’s world of fast information, the lesson is bigger than one era: informed citizens are the immune system of a society.
+            When people stop verifying and stop caring, manipulation becomes cheap—and injustice becomes normal.
+          </p>
+
+          <div class="tagrow">
+            <span class="tag" data-i18n="why_tag1"><strong>Ethics</strong> over convenience</span>
+            <span class="tag" data-i18n="why_tag2"><strong>Evidence</strong> over rumor</span>
+            <span class="tag" data-i18n="why_tag3"><strong>Repair</strong> over denial</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-4">
+        <div class="pad">
+          <h3 class="h2" data-i18n="honor_title">Honor the Risk</h3>
+          <p class="p" data-i18n="honor_p">
+            Walker wrote with the awareness that truth has consequences. Honoring him today means more than admiration:
+            it means practicing courage—quietly, consistently—through study, fairness, and civic responsibility.
+          </p>
+          <div class="divider"></div>
+          <p class="p small" data-i18n="honor_tip">
+            Classroom tip: Ask learners to name one “truth habit” they can practice for 7 days.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline + Core Teachings -->
+    <section class="section grid">
+      <div class="card col-6">
+        <div class="pad">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+             <h3 class="h2" data-i18n="timeline_title">Mini Timeline</h3>
+             <button class="btn ai-trigger" onclick="toggleAI('ai-time')">💡 AI Context</button>
+          </div>
+          
+          <div id="ai-time" class="expandable-content ai-box" style="margin-bottom:12px">
+             <h4>🤖 AI Insight: Pattern Recognition</h4>
+             <p id="ai-time-text">History rarely repeats exactly, but it rhymes. Notice the pattern: <b>Suppression</b> (keeping people ignorant) → <b>Disruption</b> (someone speaks truth) → <b>Backlash vs. Awakening</b>. You are living in the "After" of many struggles. Which one will you contribute to?</p>
+          </div>
+
+          <ul class="list">
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b data-i18n="t1_b">Before</b>
+                <span data-i18n="t1_s">Slavery defended by law and custom; information and literacy are controlled in many places.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b data-i18n="t2_b">During</b>
+                <span data-i18n="t2_s">The Appeal circulates as a pamphlet—dangerous because it pushes inquiry and demands moral consistency.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b data-i18n="t3_b">After</b>
+                <span data-i18n="t3_s">Backlash and suppression increase; the document becomes a landmark in abolitionist and Black political thought.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card col-6">
+        <div class="pad">
+          <h3 class="h2" data-i18n="teach_title">What Walker Teaches (Portable Lessons)</h3>
+          <ul class="list">
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b data-i18n="w1_b">Consistency Test</b>
+                <span data-i18n="w1_s">If a society claims liberty, it must prove liberty in practice.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b data-i18n="w2_b">Inquiry as Protection</b>
+                <span data-i18n="w2_s">Study, investigation, and evidence prevent manipulation.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b data-i18n="w3_b">Accountability Momentum</b>
+                <span data-i18n="w3_s">Unaddressed injustice doesn’t vanish; it evolves into conflict and instability.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions: Inspired by UN ActNow + Walker -->
+    <section class="section grid" id="actions">
+      <div class="card col-12">
+        <div class="pad">
+          <div class="split">
+            <div>
+              <h3 class="h2" data-i18n="actions_title">10 Actions for a “Just Society” (Inspired by UN ActNow) + Walker’s Citizen Code</h3>
+              <p class="p" data-i18n="actions_sub">
+                This checklist is action-based civic learning. Use it weekly. Track progress. Teach it forward.
+              </p>
+              <p class="p small">
+                Reference inspiration:
+                <a href="https://www.un.org/en/actnow/ten-actions-just-society" target="_blank" rel="noopener">UN ActNow — Ten Actions for a Just Society</a>
+              </p>
+            </div>
+            <div style="min-width:260px; width:320px">
+              <div class="mini" id="progressText">0 / 10 completed</div>
+              <div class="progress" aria-label="progress bar">
+                <div class="bar" id="progressBar"></div>
+              </div>
+              <div class="mini" style="margin-top:8px" data-i18n="save_note">
+                Saved in this browser (local). No login needed.
+              </div>
+            </div>
+          </div>
+
+          <div class="checklist" id="checklist"></div>
+
+          <div class="divider"></div>
+
+          <div class="notice" data-i18n="v2g_note">
+            <b>V2G Note:</b> The point is not perfection—it’s practice. Informed citizenship is a daily discipline:
+            learn, verify, act, reflect, repeat.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gemini Powered Tools -->
+    <section class="section grid" id="ai-tools">
+      <div class="card col-12">
+        <div class="pad">
+          <h3 class="h2" data-i18n="ai_title">✨ AI Civic Lab (Powered by Gemini)</h3>
+          <p class="p sub" data-i18n="ai_sub">Use these tools to apply Walker's 1829 logic to 2024 problems.</p>
+          
+          <div class="grid" style="margin-top:20px">
+            <!-- Walker Persona -->
+            <div class="col-6" style="background:rgba(255,255,255,0.03); padding:15px; border-radius:12px; border:1px solid rgba(255,255,255,0.1)">
+               <h4 style="margin:0 0 10px 0; color:var(--gold)" data-i18n="ai_walker_title">Ask David Walker</h4>
+               <p class="small muted" data-i18n="ai_walker_desc">"What would you say to someone who is afraid to speak up?"</p>
+               <textarea id="walkerPrompt" rows="3" style="width:100%; background:rgba(0,0,0,0.4); border:1px solid var(--line); color:white; padding:8px; border-radius:8px; resize:vertical; font-family:inherit" placeholder="Type your question here..." data-i18n="ai_walker_placeholder"></textarea>
+               <button class="btn primary" id="btnWalker" style="margin-top:10px; width:100%" data-i18n="ai_walker_btn">Consult the Appeal ✨</button>
+               <div id="walkerOutput" style="margin-top:15px; padding:12px; background:rgba(58,0,113,0.3); border-left:3px solid var(--gold); border-radius:4px; font-style:italic; display:none; white-space: pre-wrap;"></div>
+            </div>
+
+            <!-- Action Planner -->
+            <div class="col-6" style="background:rgba(255,255,255,0.03); padding:15px; border-radius:12px; border:1px solid rgba(255,255,255,0.1)">
+               <h4 style="margin:0 0 10px 0; color:var(--ok)" data-i18n="ai_action_title">Civic Action Generator</h4>
+               <p class="small muted" data-i18n="ai_action_desc">"I want to help my local library stay open."</p>
+               <textarea id="actionPrompt" rows="3" style="width:100%; background:rgba(0,0,0,0.4); border:1px solid var(--line); color:white; padding:8px; border-radius:8px; resize:vertical; font-family:inherit" placeholder="Describe a cause you care about..." data-i18n="ai_action_placeholder"></textarea>
+               <button class="btn" id="btnAction" style="margin-top:10px; width:100%; background:rgba(46,229,157,0.2); color:#a0ffc8; border:1px solid rgba(46,229,157,0.4)" data-i18n="ai_action_btn">Generate Action Plan ✨</button>
+               <div id="actionOutput" style="margin-top:15px; padding:12px; background:rgba(0,0,0,0.3); border:1px solid var(--line); border-radius:4px; display:none; font-size:13px; white-space: pre-wrap;"></div>
+            </div>
+
+            <!-- NEW: Truth Scanner -->
+            <div class="col-12" style="margin-top:12px; background:rgba(255,255,255,0.03); padding:15px; border-radius:12px; border:1px solid rgba(255,255,255,0.1)">
+               <h4 style="margin:0 0 10px 0; color:#ffcc66" data-i18n="ai_scanner_title">🔍 Truth Scanner (Bias Check)</h4>
+               <p class="small muted" data-i18n="ai_scanner_desc">Walker analyzed how laws used passive language to hide injustice. Paste a modern headline below to scan it for hidden bias or passive voice.</p>
+               <div style="display:flex; gap:10px; flex-wrap:wrap">
+                 <input id="scannerPrompt" type="text" style="flex:1; min-width:200px; background:rgba(0,0,0,0.4); border:1px solid var(--line); color:white; padding:8px; border-radius:8px; font-family:inherit" placeholder="e.g., 'Mistakes were made regarding the budget...'" data-i18n="ai_scanner_placeholder" />
+                 <button class="btn" id="btnScanner" style="background:rgba(255,204,102,0.15); color:#ffcc66; border:1px solid rgba(255,204,102,0.4)" data-i18n="ai_scanner_btn">Scan Text ✨</button>
+               </div>
+               <div id="scannerOutput" style="margin-top:15px; padding:12px; background:rgba(0,0,0,0.3); border:1px solid var(--warn); border-radius:4px; display:none; font-size:13px; white-space: pre-wrap;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Champions of Justice Grid (Formerly NotebookLM) -->
+    <section class="section grid" id="champions">
+      <div class="card col-12">
+        <div class="pad">
+          <h3 class="h2" data-i18n="n9_title">The Living Library: 9 Champions of Justice</h3>
+          <p class="p" data-i18n="n9_sub">
+            Like David Walker, these 9 figures used law, literature, and voice to demand a just society. 
+            Click a card to see their specific contribution to "Informed Citizenship."
+          </p>
+
+          <div class="grid" style="margin-top:12px" id="championGrid">
+             <!-- JS will populate this -->
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="notice" data-i18n="ifa_block">
+            <b>Ifá Principle:</b> Everything and everyone is a teacher—especially the mistakes.
+            There is no finish line; the instruction never stops. Each misstep reveals the next rhythm to refine.
+            Our job is to listen, document, adjust, and give thanks. That is the meaning of No Way to Lose.
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- How to Verify -->
+    <section class="section grid">
+      <div class="card col-6">
+        <div class="pad">
+          <h3 class="h2" data-i18n="verify_title">How to Vet Information (Citizen Skill)</h3>
+          <ul class="list">
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b data-i18n="v1_b">Start with primary sources</b>
+                <span data-i18n="v1_s">Read the document, law, dataset, or direct record when possible.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b data-i18n="v2_b">Cross-check across institutions</b>
+                <span data-i18n="v2_s">Compare universities, archives, reputable museums, and established references.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b data-i18n="v3_b">Separate facts from interpretations</b>
+                <span data-i18n="v3_s">Facts are “what happened.” Interpretations are “what it means.” Keep both visible.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card col-6">
+        <div class="pad">
+          <h3 class="h2" data-i18n="sources_title">Suggested Source Set (Starter)</h3>
+          <p class="p" data-i18n="sources_sub">
+            Add these as “Sources” in your NotebookLM project to generate audio, quizzes, flashcards, and reports.
+          </p>
+          <ul class="list">
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b>Primary Text (Digital Archive)</b>
+                <span class="muted">
+                  DocSouth / University archive edition (search: “Walker’s Appeal DocSouth”).
+                </span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b>Teaching Excerpt</b>
+                <span class="muted">
+                  American Yawp excerpt (search: “American Yawp David Walker Appeal”).
+                </span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="dot"></div>
+              <div>
+                <b>Context Summary</b>
+                <span class="muted">
+                  National Constitution Center explainer (search: “NCC David Walker’s Appeal”).
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="grid">
+        <div class="col-8">
+          <b>V2G / GVI Learning Note</b><br/>
+          This portal is designed to turn history into civic practice—helping learners build character, media literacy,
+          and responsibility without turning education into attack. Make it a weekly habit: <span class="kbd">Read</span> → <span class="kbd">Verify</span> → <span class="kbd">Act</span> → <span class="kbd">Teach</span>.
+        </div>
+        <div class="col-4">
+          <b>Reference</b><br/>
+          UN ActNow “Just Society” page (inspiration):<br/>
+          <a href="https://www.un.org/en/actnow/ten-actions-just-society" target="_blank" rel="noopener">un.org/actnow/ten-actions-just-society</a>
+          <br/><br/>
+          <b>Connect</b><br/>
+          <a href="https://www.v2gmultimedia.com" target="_blank" rel="noopener">V2G Multimedia</a> • 
+          <a href="https://www.theinvenitycosmic.com" target="_blank" rel="noopener">The Invenity Cosmic</a> • 
+          <a href="https://venomous2000.com" target="_blank" rel="noopener">Venomous2000.com</a>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="small muted">
+        © <span id="year"></span> V2G News Dispensary 2.2 • Educational Use • Built for clarity, compassion, and informed citizenship.
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // -------------------------------
+    // Content (EN/ES) + Checklist Data
+    // -------------------------------
+    const I18N = {
+      en: {
+        hero_title: "David Walker’s Appeal — Truth That Still Echoes",
+        hero_sub: "A learning portal honoring David Walker’s risk and clarity—built to help everyone practice informed citizenship: study the record, recognize contradictions, resist propaganda, and choose justice in daily life.",
+        kpi1_label:"Core Idea", kpi1_value:"Values must match reality.",
+        kpi2_label:"Primary Skill", kpi2_value:"Inquiry + evidence.",
+        kpi3_label:"Modern Use", kpi3_value:"Informed citizens protect society.",
+        disclaimer:"<b>Transparency & Legal Disclaimer:</b> This site is an ongoing educational tool, not legal advice or a news authority. The creators are not legally responsible for any information provided. Use this resource at your own discretion. It encourages primary-source reading and independent verification. UN ActNow is referenced as an inspiration for action-based civic learning.",
+        quick_title:"Quick Start",
+        quick_sub:"Use the checklist to practice “just society” habits—then compare your actions to Walker’s core warnings.",
+        qs1_b:"Step 1 — Read a primary excerpt", qs1_s:"Begin with the pamphlet itself. Don’t rely on summaries alone.",
+        qs2_b:"Step 2 — Track your actions", qs2_s:"Small daily choices create “public character.”",
+        qs3_b:"Step 3 — Teach someone else", qs3_s:"If you can teach it simply, you understand it deeply.",
+        why_title:"Why This Matters Now (For Everyone)",
+        why_p1:"David Walker’s Appeal is a historic example of civic truth-telling under danger. It challenges a nation to face contradiction, and it trains citizens to think: “What do we claim—and what do we practice?”",
+        why_p2:"In today’s world of fast information, the lesson is bigger than one era: informed citizens are the immune system of a society. When people stop verifying and stop caring, manipulation becomes cheap—and injustice becomes normal.",
+        why_tag1:"<strong>Ethics</strong> over convenience",
+        why_tag2:"<strong>Evidence</strong> over rumor",
+        why_tag3:"<strong>Repair</strong> over denial",
+        honor_title:"Honor the Risk",
+        honor_p:"Walker wrote with the awareness that truth has consequences. Honoring him today means more than admiration: it means practicing courage—quietly, consistently—through study, fairness, and civic responsibility.",
+        honor_tip:"Classroom tip: Ask learners to name one “truth habit” they can practice for 7 days.",
+        timeline_title:"Mini Timeline",
+        t1_b:"Before", t1_s:"Slavery defended by law and custom; information and literacy are controlled in many places.",
+        t2_b:"During", t2_s:"The Appeal circulates as a pamphlet—dangerous because it pushes inquiry and demands moral consistency.",
+        t3_b:"After", t3_s:"Backlash and suppression increase; the document becomes a landmark in abolitionist and Black political thought.",
+        teach_title:"What Walker Teaches (Portable Lessons)",
+        w1_b:"Consistency Test", w1_s:"If a society claims liberty, it must prove liberty in practice.",
+        w2_b:"Inquiry as Protection", w2_s:"Study, investigation, and evidence prevent manipulation.",
+        w3_b:"Accountability Momentum", w3_s:"Unaddressed injustice doesn’t vanish; it evolves into conflict and instability.",
+        actions_title:"10 Actions for a “Just Society” (Inspired by UN ActNow) + Walker’s Citizen Code",
+        actions_sub:"This checklist is action-based civic learning—built for students, families, educators, and community leaders. Use it weekly. Track progress. Teach it forward.",
+        save_note:"Saved in this browser (local). No login needed.",
+        v2g_note:"<b>V2G Note:</b> The point is not perfection—it’s practice. Informed citizenship is a daily discipline: learn, verify, act, reflect, repeat.",
+        verify_title:"How to Vet Information (Citizen Skill)",
+        v1_b:"Start with primary sources", v1_s:"Read the document, law, dataset, or direct record when possible.",
+        v2_b:"Cross-check across institutions", v2_s:"Compare universities, archives, reputable museums, and established references.",
+        v3_b:"Separate facts from interpretations", v3_s:"Facts are “what happened.” Interpretations are “what it means.” Keep both visible.",
+        sources_title:"Suggested Source Set (Starter)",
+        sources_sub:"Add these as “Sources” in your NotebookLM project to generate audio, quizzes, flashcards, and reports.",
+        note_sources:"Tip: En NotebookLM etiqueta cada fuente: <span class='kbd'>Primaria</span> / <span class='kbd'>Contexto</span> / <span class='kbd'>Investigación</span> para mantener rigor.",
+        n9_title:"Biblioteca Viviente: 9 Campeones de Justicia",
+        n9_sub:"Como David Walker, estas 9 figuras usaron ley, literatura y voz para exigir una sociedad justa. Clic en una tarjeta para ver su contribución.",
+        ifa_block:"<b>Principio de Ifá:</b> Todo y todos son maestros—especialmente los errores. No hay meta final; la instrucción no se detiene. Cada tropiezo revela el próximo ritmo a refinar. Nuestro trabajo es escuchar, documentar, ajustar y dar gracias. Ese es el significado de No Way to Lose.",
+        
+        // AI Section Translations
+        ai_title: "✨ AI Civic Lab (Powered by Gemini)",
+        ai_sub: "Use these tools to apply Walker's 1829 logic to 2024 problems.",
+        ai_walker_title: "Ask David Walker",
+        ai_walker_desc: "\"What would you say to someone who is afraid to speak up?\"",
+        ai_walker_placeholder: "Type your question here...",
+        ai_walker_btn: "Consult the Appeal ✨",
+        ai_action_title: "Civic Action Generator",
+        ai_action_desc: "\"I want to help my local library stay open.\"",
+        ai_action_placeholder: "Describe a cause you care about...",
+        ai_action_btn: "Generate Action Plan ✨",
+        ai_scanner_title: "🔍 Escáner de la Verdad (Detector de Sesgos)",
+        ai_scanner_desc: "Walker analizó cómo las leyes usaban lenguaje pasivo para ocultar la injusticia. Pega un titular moderno para buscar sesgos ocultos.",
+        ai_scanner_placeholder: "ej., 'Se cometieron errores con el presupuesto...'",
+        ai_scanner_btn: "Escanear Texto ✨"
+      },
+      es: {
+        hero_title: "La Apelación de David Walker — Una verdad que todavía resuena",
+        hero_sub: "Un portal educativo que honra el riesgo y la claridad de David Walker—creado para ayudar a todas las personas a practicar ciudadanía informada: estudiar el registro, reconocer contradicciones, resistir la manipulación y escoger justicia cada día.",
+        kpi1_label:"Idea Central", kpi1_value:"Los valores deben coincidir con la realidad.",
+        kpi2_label:"Habilidad Clave", kpi2_value:"Indagación + evidencia.",
+        kpi3_label:"Uso Actual", kpi3_value:"La ciudadanía informada protege la sociedad.",
+        disclaimer:"<b>Transparencia y Aviso Legal:</b> Este sitio es una herramienta educativa en curso, no asesoría legal ni autoridad de noticias. Los creadores no son legalmente responsables de la información provista. Use este recurso bajo su propia discreción. Promueve lectura de fuentes primarias y verificación independiente. UN ActNow se usa como inspiración para aprendizaje cívico basado en acciones.",
+        quick_title:"Inicio Rápido",
+        quick_sub:"Usa la lista para practicar hábitos de “sociedad justa”—y luego compáralos con las advertencias centrales de Walker.",
+        qs1_b:"Paso 1 — Lee un fragmento primario", qs1_s:"Empieza con el folleto. No dependas solo de resúmenes.",
+        qs2_b:"Paso 2 — Registra tus acciones", qs2_s:"Las decisiones pequeñas construyen “carácter público”.",
+        qs3_b:"Paso 3 — Enséñalo a otra persona", qs3_s:"Si puedes explicarlo simple, lo entiendes profundo.",
+        why_title:"Por qué importa hoy (para todos)",
+        why_p1:"La Apelación de Walker es un ejemplo histórico de decir la verdad bajo peligro. Obliga a enfrentar contradicciones y entrena a la ciudadanía a preguntar: “¿Qué decimos—y qué practicamos?”",
+        why_p2:"En un mundo de información rápida, la lección va más allá de una época: la ciudadanía informada es el sistema inmune de una sociedad. Cuando dejamos de verificar y de cuidar, la manipulación se vuelve barata—y la injusticia se vuelve normal.",
+        why_tag1:"<strong>Ética</strong> sobre comodidad",
+        why_tag2:"<strong>Evidencia</strong> sobre rumor",
+        why_tag3:"<strong>Reparación</strong> sobre negación",
+        honor_title:"Honrar el Riesgo",
+        honor_p:"Walker escribió sabiendo que la verdad tiene consecuencias. Honrarlo hoy es más que admiración: es practicar valentía—silenciosa y constante—mediante estudio, equidad y responsabilidad cívica.",
+        honor_tip:"Consejo: pide que cada persona elija un “hábito de verdad” por 7 días.",
+        timeline_title:"Mini Línea del Tiempo",
+        t1_b:"Antes", t1_s:"La esclavitud defendida por ley y costumbre; información y alfabetización controladas en muchos lugares.",
+        t2_b:"Durante", t2_s:"La Apelación circula como folleto—peligroso porque impulsa indagación y exige coherencia moral.",
+        t3_b:"Después", t3_s:"Aumenta la represión; el texto se vuelve un hito en pensamiento abolicionista y político afroamericano.",
+        teach_title:"Lo que enseña Walker (lecciones portátiles)",
+        w1_b:"Prueba de coherencia", w1_s:"Si una sociedad afirma libertad, debe demostrarla en la práctica.",
+        w2_b:"Indagar es protección", w2_s:"Estudio, investigación y evidencia previenen manipulación.",
+        w3_b:"Impulso de responsabilidad", w3_s:"La injusticia no desaparece; se transforma en conflicto e inestabilidad.",
+        actions_title:"10 acciones para una “sociedad justa” (inspiradas por UN ActNow) + código ciudadano de Walker",
+        actions_sub:"Lista práctica para estudiantes, familias, educadores y comunidad. Úsala semanalmente. Registra progreso. Enséñala.",
+        save_note:"Se guarda en este navegador (local). Sin cuenta.",
+        v2g_note:"<b>Nota V2G:</b> No es perfección—es práctica. Ciudadanía informada es disciplina diaria: aprende, verifica, actúa, reflexiona, repite.",
+        verify_title:"Cómo verificar información (habilidad ciudadana)",
+        v1_b:"Empieza con fuentes primarias", v1_s:"Lee el documento, ley, dataset o registro directo cuando sea posible.",
+        v2_b:"Contrasta instituciones", v2_s:"Compara universidades, archivos, museos y referencias sólidas.",
+        v3_b:"Separa hechos de interpretación", v3_s:"Hechos: “qué pasó”. Interpretación: “qué significa”. Mantén ambos visibles.",
+        sources_title:"Conjunto de fuentes sugeridas (inicio)",
+        sources_sub:"Agrégalas como “Sources” en NotebookLM para generar audio, cuestionarios, tarjetas y reportes.",
+        note_sources:"Tip: En NotebookLM etiqueta cada fuente: <span class='kbd'>Primaria</span> / <span class='kbd'>Contexto</span> / <span class='kbd'>Investigación</span> para mantener rigor.",
+        n9_title:"Biblioteca Viviente: 9 Campeones de Justicia",
+        n9_sub:"Como David Walker, estas 9 figuras usaron ley, literatura y voz para exigir una sociedad justa. Clic en una tarjeta para ver su contribución.",
+        ifa_block:"<b>Principio de Ifá:</b> Todo y todos son maestros—especialmente los errores. No hay meta final; la instrucción no se detiene. Cada tropiezo revela el próximo ritmo a refinar. Nuestro trabajo es escuchar, documentar, ajustar y dar gracias. Ese es el significado de No Way to Lose.",
+
+        // AI Section Translations
+        ai_title: "✨ Laboratorio Cívico IA (Con Gemini)",
+        ai_sub: "Usa estas herramientas para aplicar la lógica de Walker de 1829 a problemas de 2024.",
+        ai_walker_title: "Pregúntale a David Walker",
+        ai_walker_desc: "\"¿Qué le dirías a alguien que tiene miedo de hablar?\"",
+        ai_walker_placeholder: "Escribe tu pregunta aquí...",
+        ai_walker_btn: "Consultar la Apelación ✨",
+        ai_action_title: "Generador de Acción Cívica",
+        ai_action_desc: "\"Quiero ayudar a que mi biblioteca local siga abierta.\"",
+        ai_action_placeholder: "Describe una causa que te importe...",
+        ai_action_btn: "Generar Plan de Acción ✨",
+        ai_scanner_title: "🔍 Escáner de la Verdad (Detector de Sesgos)",
+        ai_scanner_desc: "Walker analizó cómo las leyes usaban lenguaje pasivo para ocultar la injusticia. Pega un titular moderno para buscar sesgos ocultos.",
+        ai_scanner_placeholder: "ej., 'Se cometieron errores con el presupuesto...'",
+        ai_scanner_btn: "Escanear Texto ✨"
+      }
+    };
+
+    // Checklist items
+    const ACTIONS = [
+      {
+        key:"kindness",
+        en:{t:"Practice daily dignity", d:"Choose one concrete act of respect: language, patience, or protection of someone’s humanity.", ex:"<b>Example:</b> Holding a door is polite, but <i>dignity</i> is listening to a service worker without checking your phone."},
+        es:{t:"Practica dignidad diaria", d:"Elige un acto concreto de respeto: lenguaje, paciencia o proteger la humanidad de alguien.", ex:"<b>Ejemplo:</b> Sostener la puerta es cortesía; <i>dignidad</i> es escuchar a quien te atiende sin mirar tu celular."}
+      },
+      {
+        key:"gender",
+        en:{t:"Stand for equal dignity", d:"Challenge unfair treatment in your circle—especially where silence is normal.", ex:"<b>Example:</b> When a peer interrupts a female colleague repeatedly, say: 'I'd like to hear the rest of her point.'"},
+        es:{t:"Defiende dignidad igual", d:"Cuestiona trato injusto en tu entorno—especialmente donde el silencio es “normal”.", ex:"<b>Ejemplo:</b> Si interrumpen a una compañera, di: 'Me gustaría escuchar el resto de su idea.'"}
+      },
+      {
+        key:"verify",
+        en:{t:"Verify before you share", d:"Cross-check claims with reliable sources before reposting or repeating.", ex:"<b>Example:</b> Before sharing a shocking headline, do a Google search to see if 2 other credible outlets reported it."},
+        es:{t:"Verifica antes de compartir", d:"Contrasta afirmaciones con fuentes confiables antes de reenviar o repetir.", ex:"<b>Ejemplo:</b> Antes de compartir un titular chocante, busca si otros 2 medios serios lo reportaron."}
+      },
+      {
+        key:"listen",
+        en:{t:"Listen across difference", d:"Have one real conversation with someone outside your usual background—ask, don’t perform.", ex:"<b>Example:</b> Ask an elder neighbor about their first voting experience. Just listen. Don't debate."},
+        es:{t:"Escucha entre diferencias", d:"Conversación real con alguien fuera de tu burbuja—pregunta, no actúes.", ex:"<b>Ejemplo:</b> Pregunta a un vecino mayor sobre su primera votación. Solo escucha. No debatas."}
+      },
+      {
+        key:"repair",
+        en:{t:"Repair what you benefit from", d:"If a system helped you, help widen access: mentor, donate, advocate, open doors.", ex:"<b>Example:</b> If you got a job through a connection, offer to review the resume of someone who has none."},
+        es:{t:"Repara lo que te benefició", d:"Si un sistema te ayudó, amplía acceso: mentoría, donación, abogacía, abrir puertas.", ex:"<b>Ejemplo:</b> Si conseguiste trabajo por contacto, revisa el CV de alguien que no tiene."}
+      },
+      {
+        key:"civic",
+        en:{t:"Show up for civic life", d:"Attend a school board, town hall, or community meeting—or read the minutes and summarize.", ex:"<b>Example:</b> Read the agenda of your local city council meeting online. Know what's being voted on Tuesday."},
+        es:{t:"Participa en lo cívico", d:"Asiste a junta escolar/comunitaria—o lee actas y resume para alguien.", ex:"<b>Ejemplo:</b> Lee la agenda del concejo municipal en línea. Entérate de qué se vota el martes."}
+      },
+      {
+        key:"history",
+        en:{t:"Study one primary source", d:"Read an original document excerpt (not only commentary). Note what it proves and what it doesn’t.", ex:"<b>Example:</b> Instead of reading a tweet about a new law, find the .gov PDF and read the summary section yourself."},
+        es:{t:"Estudia una fuente primaria", d:"Lee un documento original (no solo comentario). Anota qué prueba y qué no.", ex:"<b>Ejemplo:</b> En lugar de leer un tweet sobre una ley, busca el PDF oficial y lee el resumen."}
+      },
+      {
+        key:"care",
+        en:{t:"Protect the vulnerable", d:"Support someone targeted by unfairness—escort, speak up, connect them to resources.", ex:"<b>Example:</b> If you see harassment on public transit, stand near the victim and engage them in neutral conversation to create a buffer."},
+        es:{t:"Protege a lo vulnerable", d:"Apoya a quien sufre injusticia—acompaña, alza voz, conecta recursos.", ex:"<b>Ejemplo:</b> Si ves acoso en el transporte, párate cerca de la víctima y háblale de algo neutral para crear una barrera."}
+      },
+      {
+        key:"truth",
+        en:{t:"Choose truthful language", d:"Avoid dehumanizing labels and lazy stereotypes. Precision is a form of justice.", ex:"<b>Example:</b> Use specific terms. Instead of 'Those people are angry,' say 'Residents are protesting the rent hike.'"},
+        es:{t:"Elige lenguaje veraz", d:"Evita etiquetas deshumanizantes. La precisión también es justicia.", ex:"<b>Ejemplo:</b> Sé específico. En vez de 'Esa gente está enojada', di 'Los residentes protestan el alza de alquiler'."}
+      },
+      {
+        key:"teach",
+        en:{t:"Teach it forward", d:"Share one verified insight with a youth, family member, or friend—keep it simple and grounded.", ex:"<b>Example:</b> Show a younger cousin how to use 'Reverse Image Search' to spot a fake photo."},
+        es:{t:"Enséñalo hacia adelante", d:"Comparte un aprendizaje verificado con juventud/familia/amigo—simple y con base.", ex:"<b>Ejemplo:</b> Muestra a un primo menor cómo usar 'Búsqueda Inversa de Imágenes' para detectar fotos falsas."}
+      }
+    ];
+
+    // Champions Data
+    const CHAMPIONS = [
+      {
+        name: "Ida B. Wells",
+        role: "Journalism as Evidence",
+        desc_en: "Documented lynching statistics to prove it was a tool of economic oppression, not justice.",
+        action_en: "<b>Citizen Action:</b> Use data to counter emotional narratives.",
+        desc_es: "Documentó estadísticas de linchamientos para probar que era opresión económica, no justicia.",
+        action_es: "<b>Acción Ciudadana:</b> Usa datos para contrarrestar narrativas emocionales."
+      },
+      {
+        name: "Frederick Douglass",
+        role: "Literacy as Freedom",
+        desc_en: "Used his autobiography to prove Black humanity and intellect, shattering pro-slavery arguments.",
+        action_en: "<b>Citizen Action:</b> Write your own story to define your own identity.",
+        desc_es: "Usó su autobiografía para probar la humanidad e intelecto negro, rompiendo argumentos esclavistas.",
+        action_es: "<b>Acción Ciudadana:</b> Escribe tu historia para definir tu propia identidad."
+      },
+      {
+        name: "Thurgood Marshall",
+        role: "Law as Equalizer",
+        desc_en: "Used the Constitution itself to dismantle segregation (Brown v. Board), forcing the law to live up to its text.",
+        action_en: "<b>Citizen Action:</b> Know your rights so you can demand them.",
+        desc_es: "Usó la Constitución para desmantelar la segregación, forzando a la ley a cumplir su texto.",
+        action_es: "<b>Acción Ciudadana:</b> Conoce tus derechos para poder exigirlos."
+      },
+      {
+        name: "Sojourner Truth",
+        role: "Voice as Truth",
+        desc_en: "Challenged gender and racial hierarchies simultaneously with plain-spoken, undeniable logic.",
+        action_en: "<b>Citizen Action:</b> Speak truth simply; complexity is often a hiding place for lies.",
+        desc_es: "Desafió jerarquías de género y raza simultáneamente con lógica simple e innegable.",
+        action_es: "<b>Acción Ciudadana:</b> Di la verdad simple; la complejidad suele esconder mentiras."
+      },
+      {
+        name: "Sister Souljah",
+        role: "Literature & Activism",
+        desc_en: "Author and activist who used books and speeches to expose systemic traps facing urban youth and demand political accountability.",
+        action_en: "<b>Citizen Action:</b> Use your art and voice to make the invisible struggles visible.",
+        desc_es: "Autora y activista que usó libros y discursos para exponer trampas sistémicas y exigir responsabilidad política.",
+        action_es: "<b>Acción Ciudadana:</b> Usa tu arte y voz para hacer visibles las luchas invisibles."
+      },
+      {
+        name: "Bryan Stevenson",
+        role: "History as Repair",
+        desc_en: "Founder of EJI; uses legal defense and historical markers to force America to face its lynching past.",
+        action_en: "<b>Citizen Action:</b> Proximity—get close to the suffering to understand the solution.",
+        desc_es: "Fundador de EJI; usa defensa legal y marcadores históricos para enfrentar el pasado de linchamientos.",
+        action_es: "<b>Acción Ciudadana:</b> Proximidad—acércate al sufrimiento para entender la solución."
+      },
+      {
+        name: "Chuck D",
+        role: "Hip Hop as Journalism",
+        desc_en: "Called rap 'Black America's CNN,' using lyrics to broadcast hard truths about power, media, and race when news outlets refused.",
+        action_en: "<b>Citizen Action:</b> Don't just consume media—create media that tells the real story.",
+        desc_es: "Llamó al rap 'el CNN de la América Negra', usando letras para difundir verdades sobre poder y raza cuando las noticias se negaban.",
+        action_es: "<b>Acción Ciudadana:</b> No solo consumas medios—crea medios que cuenten la historia real."
+      },
+      {
+        name: "Dolores Huerta",
+        role: "Labor & Organizing",
+        desc_en: "Co-founded UFW; used grassroots organizing to demand dignity for farmworkers.",
+        action_en: "<b>Citizen Action:</b> There is power in numbers. Organize locally.",
+        desc_es: "Cofundadora de UFW; usó organización de base para exigir dignidad campesina.",
+        action_es: "<b>Acción Ciudadana:</b> Hay poder en los números. Organízate localmente."
+      },
+      {
+        name: "Malala Yousafzai",
+        role: "Education Advocacy",
+        desc_en: "Risked her life to advocate for girls' education, proving that books are stronger than weapons.",
+        action_en: "<b>Citizen Action:</b> Education is a right, not a privilege. Protect it.",
+        desc_es: "Arriesgó su vida por la educación de niñas, probando que los libros son más fuertes que las armas.",
+        action_es: "<b>Acción Ciudadana:</b> La educación es un derecho, no un privilegio. Protégela."
+      }
+    ];
+
+    const QUOTES = [
+      { en:"“Study is not neutral—study shapes what you tolerate.”", es:"“El estudio no es neutral—define lo que toleras.”", meta:"Lesson Mode • Informed Citizenship" },
+      { en:"“A just society is built in habits, not hashtags.”", es:"“Una sociedad justa se construye con hábitos, no con etiquetas.”", meta:"V2G • Practice Over Performance" },
+      { en:"“Primary sources are the antidote to rumor.”", es:"“Las fuentes primarias son antídoto contra el rumor.”", meta:"Vetting • Evidence First" },
+      { en:"“Honor Walker by refusing comfort built on contradiction.”", es:"“Honra a Walker rechazando comodidad basada en contradicción.”", meta:"Civic Courage • Daily Discipline" }
+    ];
+
+    // -------------------------------
+    // App state + helpers
+    // -------------------------------
+    const STORAGE_KEY = "v2g_walker_actions_v1";
+    const LANG_KEY = "v2g_walker_lang_v1";
+    
+    // Validate language on load to prevent errors if localStorage is corrupted
+    let initialLang = localStorage.getItem(LANG_KEY);
+    if (!I18N[initialLang]) initialLang = "en";
+    let lang = initialLang;
+
+    let quoteIndex = 0;
+    const apiKey = ""; // Runtime injection
+
+    function $(sel){ return document.querySelector(sel); }
+    
+    // Fix: Robust language switching
+    function setLang(newLang){
+      // Guard against invalid language codes in localStorage or arguments
+      if (!I18N[newLang]) {
+        console.warn(`Language '${newLang}' not found, defaulting to 'en'`);
+        newLang = "en";
+      }
+
+      lang = newLang;
+      localStorage.setItem(LANG_KEY, lang);
+      $("#langPill").textContent = `Language: ${lang.toUpperCase()}`;
+      
+      // Update all i18n nodes
+      document.querySelectorAll("[data-i18n]").forEach(node=>{
+        const key = node.getAttribute("data-i18n");
+        // Safe access
+        if (I18N[lang] && I18N[lang][key]) {
+             const value = I18N[lang][key];
+             if(node.tagName === 'TEXTAREA' || node.tagName === 'INPUT'){
+                node.placeholder = value;
+             } else {
+                node.innerHTML = value;
+             }
+        }
+      });
+      renderChecklist();
+      renderChampions();
+      renderQuote(true);
+    }
+
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      }catch(e){
+        return {};
+      }
+    }
+    function saveState(state){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderQuote(reset=false){
+      if(reset) quoteIndex = 0;
+      const q = QUOTES[quoteIndex % QUOTES.length];
+      $("#quoteText").textContent = q[lang];
+      $("#quoteMeta").textContent = q.meta;
+    }
+
+    // Toggle AI Context Boxes
+    window.toggleAI = function(id) {
+       const el = document.getElementById(id);
+       if(el.style.display === "block"){
+         el.style.display = "none";
+       } else {
+         el.style.display = "block";
+       }
+    }
+
+    // Gemini API Logic
+    async function callGemini(prompt, systemPrompt) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] }
+        };
+
+        const delays = [1000, 2000, 4000, 8000, 16000];
+        for (let i = 0; i < 5; i++) {
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
+            } catch (e) {
+                if (i === 4) return "I am unable to reach the archives at this moment. Please try again later.";
+                await new Promise(r => setTimeout(r, delays[i]));
+            }
+        }
+    }
+
+    // Walker Persona Logic
+    document.getElementById('btnWalker').addEventListener('click', async () => {
+      const input = document.getElementById('walkerPrompt').value;
+      if (!input) return;
+      
+      const btn = document.getElementById('btnWalker');
+      const out = document.getElementById('walkerOutput');
+      
+      const loadingText = lang === 'en' ? "Thinking..." : "Pensando...";
+      const resetText = I18N[lang].ai_walker_btn;
+
+      btn.textContent = loadingText;
+      btn.disabled = true;
+      out.style.display = 'block';
+      out.textContent = "...";
+      
+      const system = "You are David Walker, author of the Appeal (1829). You are passionate, urgent, and deeply religious. You advocate for the immediate end of slavery and for Black people to recognize their own dignity and power. Answer the user's question based on your writings and beliefs. Keep answers concise (under 3 sentences). Speak with 19th-century abolitionist fervor.";
+      
+      const text = await callGemini(input, system);
+      out.textContent = text;
+      btn.textContent = resetText;
+      btn.disabled = false;
+    });
+
+    // Action Planner Logic
+    document.getElementById('btnAction').addEventListener('click', async () => {
+      const input = document.getElementById('actionPrompt').value;
+      if (!input) return;
+      
+      const btn = document.getElementById('btnAction');
+      const out = document.getElementById('actionOutput');
+
+      const loadingText = lang === 'en' ? "Drafting plan..." : "Redactando plan...";
+      const resetText = I18N[lang].ai_action_btn;
+      
+      btn.textContent = loadingText;
+      btn.disabled = true;
+      out.style.display = 'block';
+      out.textContent = "...";
+      
+      const system = "The user is looking for a civic action they can take regarding a specific issue. Based on the principles of informed citizenship, non-violent resistance, and community uplift (inspired by David Walker and modern civic frameworks), suggest 3 concrete, actionable steps they can take this week. Keep it practical and safe. Format as a simple numbered list.";
+      
+      const text = await callGemini(input, system);
+      out.innerHTML = text.replace(/\n/g, '<br>'); // Simple line break formatting
+      btn.textContent = resetText;
+      btn.disabled = false;
+    });
+
+    // NEW: Truth Scanner Logic
+    document.getElementById('btnScanner').addEventListener('click', async () => {
+      const input = document.getElementById('scannerPrompt').value;
+      if (!input) return;
+      
+      const btn = document.getElementById('btnScanner');
+      const out = document.getElementById('scannerOutput');
+
+      const loadingText = lang === 'en' ? "Scanning..." : "Escaneando...";
+      const resetText = I18N[lang].ai_scanner_btn;
+      
+      btn.textContent = loadingText;
+      btn.disabled = true;
+      out.style.display = 'block';
+      out.textContent = "...";
+      
+      const system = "You are a media literacy tutor inspired by David Walker's critical eye for language. The user will provide a headline or sentence. Analyze it for: 1. Passive voice (hiding the actor). 2. Dehumanizing language or euphemisms. 3. Hidden assumptions. If the text is clear and neutral, say so. Keep the analysis under 50 words and punchy. Be helpful, not aggressive.";
+      
+      const text = await callGemini(input, system);
+      out.innerHTML = `<b>Analysis:</b> ${text}`;
+      btn.textContent = resetText;
+      btn.disabled = false;
+    });
+
+
+    // Render Champions Grid
+    function renderChampions() {
+       const grid = $("#championGrid");
+       grid.innerHTML = "";
+       CHAMPIONS.forEach((c, idx) => {
+         // Create Card Wrapper (col-4)
+         const cardWrap = document.createElement("div");
+         cardWrap.className = "card col-4 champ-card";
+         cardWrap.onclick = function() {
+            this.classList.toggle("open");
+            const det = this.querySelector(".champ-details");
+            det.style.display = det.style.display === "block" ? "none" : "block";
+         };
+
+         const pad = document.createElement("div");
+         pad.className = "pad";
+
+         const header = document.createElement("div");
+         header.className = "champ-header";
+         header.innerHTML = `<b>${c.name}</b><span class="champ-toggle">▼</span>`;
+
+         const tag = document.createElement("div");
+         tag.className = "champ-tag";
+         tag.textContent = c.role;
+
+         const details = document.createElement("div");
+         details.className = "champ-details";
+         details.innerHTML = (lang === 'en') 
+           ? `<p>${c.desc_en}</p><p style="color:#f2f2ff">${c.action_en}</p>`
+           : `<p>${c.desc_es}</p><p style="color:#f2f2ff">${c.action_es}</p>`;
+
+         pad.appendChild(header);
+         pad.appendChild(tag);
+         pad.appendChild(details);
+         cardWrap.appendChild(pad);
+         grid.appendChild(cardWrap);
+       });
+    }
+
+    function renderChecklist(){
+      const state = loadState();
+      const host = $("#checklist");
+      host.innerHTML = "";
+
+      ACTIONS.forEach((a, idx)=>{
+        const id = `chk_${a.key}`;
+        const checked = !!state[a.key];
+
+        const wrap = document.createElement("div");
+        wrap.className = "check";
+
+        // Header Line
+        const header = document.createElement("div");
+        header.className = "check-header";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.id = id;
+        cb.checked = checked;
+        cb.addEventListener("change", ()=>{
+          const s = loadState();
+          s[a.key] = cb.checked;
+          saveState(s);
+          updateProgress();
+        });
+
+        const lab = document.createElement("label");
+        lab.setAttribute("for", id);
+
+        const title = document.createElement("b");
+        title.textContent = (lang==="en") ? a.en.t : a.es.t;
+
+        const desc = document.createElement("span");
+        desc.textContent = (lang==="en") ? a.en.d : a.es.d;
+
+        lab.appendChild(title);
+        lab.appendChild(desc);
+        header.appendChild(cb);
+        header.appendChild(lab);
+        
+        // Example Toggle
+        const tog = document.createElement("span");
+        tog.className = "check-example-toggle";
+        tog.innerHTML = (lang === 'en') ? "Show Example ▼" : "Ver Ejemplo ▼";
+        tog.onclick = function(e){
+           e.preventDefault();
+           const exBox = this.nextElementSibling;
+           if(exBox.style.display === "block"){
+             exBox.style.display = "none";
+             this.innerHTML = (lang === 'en') ? "Show Example ▼" : "Ver Ejemplo ▼";
+           } else {
+             exBox.style.display = "block";
+             this.innerHTML = (lang === 'en') ? "Hide Example ▲" : "Ocultar Ejemplo ▲";
+           }
+        };
+
+        const exContent = document.createElement("div");
+        exContent.className = "check-example-content";
+        exContent.innerHTML = (lang === 'en') ? a.en.ex : a.es.ex;
+
+        wrap.appendChild(header);
+        // Add toggle inside label or separate? Let's add separate to avoid label click issues
+        // Actually, let's append to wrap
+        wrap.appendChild(tog);
+        wrap.appendChild(exContent);
+
+        host.appendChild(wrap);
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress(){
+      const state = loadState();
+      const total = ACTIONS.length;
+      const done = ACTIONS.reduce((acc,a)=> acc + (state[a.key] ? 1 : 0), 0);
+      const pct = Math.round((done/total)*100);
+
+      $("#progressText").textContent = `${done} / ${total} completed`;
+      $("#progressBar").style.width = `${pct}%`;
+    }
+
+    function resetAll(){
+      localStorage.removeItem(STORAGE_KEY);
+      renderChecklist();
+    }
+
+    // -------------------------------
+    // Wire UI
+    // -------------------------------
+    $("#langBtn").addEventListener("click", ()=> setLang(lang==="en" ? "es" : "en"));
+    $("#nextQuoteBtn").addEventListener("click", ()=>{
+      quoteIndex++;
+      renderQuote(false);
+    });
+    $("#printBtn").addEventListener("click", ()=> window.print());
+    $("#resetBtn").addEventListener("click", resetAll);
+
+    // Init
+    $("#year").textContent = new Date().getFullYear();
+    setLang(lang);
+  </script>
+</body>
+</html>
